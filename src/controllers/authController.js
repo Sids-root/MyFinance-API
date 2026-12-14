@@ -10,4 +10,9 @@ async function login(req, res) {
     res.status(200).json(result);
 }
 
-module.exports = { register, login };
+async function me(req, res) {
+    const user = await authService.getProfile(req.user.id);
+    res.status(200).json(user);
+}
+
+module.exports = { register, login, me };

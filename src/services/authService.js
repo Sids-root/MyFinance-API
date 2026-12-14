@@ -47,4 +47,16 @@ async function login({ email, password }) {
     return { token, user: userWithoutPassword };
 }
 
-module.exports = { register, login };
+async function getProfile(userId) {
+    const user = await User.findByPk(userId, {
+        attributes: { exclude: ['password'] }
+    });
+
+    if (!user) {
+        throw new AppError('Usuário não encontrado', 404);
+    }
+
+    return user;
+}
+
+module.exports = { register, login, getProfile };
