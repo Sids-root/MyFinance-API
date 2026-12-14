@@ -11,4 +11,9 @@ const registerSchema = z.object({
         .optional()
 });
 
-module.exports = { registerSchema };
+const loginSchema = z.object({
+    email: z.string().trim().toLowerCase().email('E-mail inválido'),
+    password: z.string().min(1, 'A senha é obrigatória')
+});
+
+module.exports = { registerSchema, loginSchema };

@@ -1,4 +1,5 @@
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const AppError = require('../utils/AppError');
 
@@ -23,4 +24,27 @@ async function register({ name, email, password, phone, birth_date }) {
     return userWithoutPassword;
 }
 
-module.exports = { register };
+async function login({ email, password }) {
+    const user = await User.findOne({ where: { email } });
+
+    const passwordMatches = user && (await bcrypt.compare(password, user.password));
+
+    if (!passwordMatches) {
+        throw new AppError('E-mail ou senha inválidos', 401);
+    }
+
+    if (user.status !== 'active') {
+        throw new AppError('Conta desativada', 403);
+    }
+
+    const token = jwt.sign(
+        { id: user.id, role: user.role },
+        process.env.JWT_SECRET,
+        { expiresIn: process.env.JWT_EXPIRES_IN || '1d' }
+    );
+
+    const { password: _password, ...userWithoutPassword } = user.toJSON();
+    return { token, user: userWithoutPassword };
+}
+
+module.exports = { register, login };
