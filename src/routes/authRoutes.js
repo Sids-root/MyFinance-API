@@ -8,6 +8,6 @@ const router = Router();
 
 router.post('/register', validate(registerSchema), authController.register);
 router.post('/login', validate(loginSchema), authController.login);
-router.get('/me', authenticate, authController.me);
+router.get('/me', authenticate, authController.me); //Protege a rota /me com o middleware de autenticação
 
 module.exports = router;

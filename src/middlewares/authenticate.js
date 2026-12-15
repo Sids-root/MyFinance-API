@@ -1,3 +1,4 @@
+// Middleware para autenticar usuários usando tokens JWT, garantindo que apenas usuários autorizados possam acessar determinadas rotas
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const AppError = require('../utils/AppError');

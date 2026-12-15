@@ -10,7 +10,7 @@ async function register({ name, email, password, phone, birth_date }) {
         throw new AppError('E-mail já cadastrado', 409);
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, 10);// security: 10 é o número de rounds de hashing, quanto maior, mais seguro, mas também mais lento.
 
     const user = await User.create({
         name,

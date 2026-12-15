@@ -1,5 +1,6 @@
-const validate = (schema) => (req, res, next) => {
-    const result = schema.safeParse(req.body);
+// Middleware para validar os dados de entrada usando o Zod, garantindo que os dados enviados pelo usuário estejam corretos antes de serem processados
+const validate = (schema, source = 'body') => (req, res, next) => {
+    const result = schema.safeParse(req[source] ?? {});
 
     if (!result.success) {
         return res.status(400).json({
@@ -11,7 +12,12 @@ const validate = (schema) => (req, res, next) => {
         });
     }
 
-    req.body = result.data;
+    if (source === 'query') {
+        req.validatedQuery = result.data;
+    } else {
+        req[source] = result.data;
+    }
+
     next();
 };
 
